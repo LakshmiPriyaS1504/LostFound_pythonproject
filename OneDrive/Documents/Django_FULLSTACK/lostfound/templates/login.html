@@ -1,0 +1,54 @@
+{% extends 'home.html' %}
+
+{% block content %}
+
+<style>
+    
+
+    .login-container h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .login-container form p {
+        text-align: left;
+        margin-bottom: 15px;
+    }
+
+    .login-container input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-top: 5px;
+    }
+
+    .extra-links {
+        margin-top: 15px;
+    }
+
+    .extra-links a {
+        text-decoration: none;
+        color: #3498db;
+    }
+
+    .extra-links a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="login-container">
+    <h2>🔐 Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="extra-links">
+        <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+    </div>
+</div>
+
+{% endblock %}

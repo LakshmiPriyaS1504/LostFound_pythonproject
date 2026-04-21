@@ -1,0 +1,146 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lost & Found</title>
+
+    <style>
+        .login-container {
+        width: 350px;
+        margin: 60px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e7e48e;
+            margin: 0;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background-color: #9cb2c8;
+            padding: 15px;
+        }
+
+        .header img {
+            width: 160px;
+            border-radius: 100%;
+        }
+
+        nav {
+            background-color: #000811;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #f1c40f;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .box {
+            background: rgb(153, 94, 94);
+            padding: 30px;
+            margin: auto;
+            width: 50%;
+            border-radius: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #2ecc71;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #6da7da;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+         .login-btn {
+        width: 100%;
+        padding: 10px;
+        background-color: #3498db;
+        border: none;
+        color: white;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-btn:hover {
+        background-color: #21618c;
+    }
+    
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Welcome to Lost & Found</h1>
+    <img src="{% static 'images/lostfound.png' %}">
+</div>
+
+<nav>
+    <a href="/">Home</a> |
+    <a href="/add/">Add Item</a> |
+    <a href="/items/">View Items</a>
+    {% if user.is_authenticated %}
+    <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        
+        <button type="submit" style="background:none; border:none; color:white; cursor:pointer;">
+            Logout
+        </button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}">Login</a> |
+    <a href="{% url 'register' %}">Register</a>
+{% endif %}
+
+</nav>
+
+
+{% block content %}
+<div class="container">
+    <div class="box">
+        <h3>Welcome!</h3>
+        <h5>Report your lost items or found items easily</h5>
+
+        <a href="/add/" class="btn">🔍 Lost items</a>
+        <a href="/add/" class="btn">📦 Found items</a>
+    </div>
+</div>
+{% endblock %}
+
+<footer>
+    <p>© 2026 Lost & Found System</p>
+</footer>
+
+</body>
+</html>
